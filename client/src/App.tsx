@@ -1,4 +1,4 @@
-﻿import { FormEvent, useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState, type FormEvent } from "react";
 
 type RecordItem = {
   id: string;
@@ -75,7 +75,7 @@ export default function App() {
     setRecords((prev) => prev.map((r) => (r.id === studentId ? updated : r)));
   };
 
-  const handleAddStudent = async (e: FormEvent) => {
+  const handleAddStudent = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
     const res = await fetch(`${API}/api/attendance`, {
@@ -125,8 +125,8 @@ export default function App() {
 
   if (view === "home") {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
-        <header className="border-b border-slate-800 bg-slate-900/70 backdrop-blur">
+      <div className="min-h-screen bg-gradient-to-b from-blue-950 via-slate-950 to-slate-950 text-slate-100 flex flex-col">
+        <header className="border-b border-blue-900/60 bg-slate-950/80 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-extrabold tracking-wider text-white shadow">
@@ -134,13 +134,13 @@ export default function App() {
               </div>
               <div>
                 <p className="text-sm font-bold leading-tight text-white">UPTTI, Kanpur</p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-blue-200/70">
                   Department of Computer Science &amp; Engineering
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <span className="hidden rounded-full border border-blue-500/40 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300 sm:inline">
+              <span className="hidden rounded-full border border-blue-400/30 bg-blue-500/15 px-3 py-1 text-xs font-semibold text-blue-200 sm:inline">
                 Team SparkS
               </span>
               <button
@@ -155,19 +155,19 @@ export default function App() {
 
         <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-800/70 bg-blue-950/70 px-3.5 py-1.5 text-xs text-blue-200">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-               Project • 2026–2027
+              AKTU B.Tech CSE • 2nd Year Mini Project • 2026–2027
             </div>
 
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               Student Attendance &amp;{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-300 to-cyan-200 bg-clip-text text-transparent">
                 Class Dashboard
               </span>
             </h1>
 
-            <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="text-base leading-relaxed text-blue-100/80 sm:text-lg">
               A full-stack academic attendance portal built by{" "}
               <strong className="text-white">Team SparkS</strong> for tracking subject-wise
               attendance, flagging students below the 75% threshold, persisting records, and
@@ -177,13 +177,13 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 onClick={() => setView("dashboard")}
-                className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500"
+                className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/60 transition hover:bg-blue-500"
               >
                 Open Attendance Dashboard →
               </button>
               <a
                 href="#team"
-                className="rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-800"
+                className="rounded-xl border border-blue-800/70 bg-blue-950/60 px-5 py-3 text-sm font-medium text-blue-100 transition hover:bg-blue-900/60"
               >
                 Meet Team SparkS
               </a>
@@ -191,22 +191,22 @@ export default function App() {
           </div>
 
           <section className="mt-16 grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <div className="rounded-xl border border-blue-900/60 bg-blue-950/45 p-5">
               <h3 className="font-semibold text-white">Real-Time Tracking</h3>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-blue-200/70">
                 Mark Present/Absent per lecture and auto-recalculate percentages with 75% at-risk
                 alerts.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <div className="rounded-xl border border-blue-900/60 bg-blue-950/45 p-5">
               <h3 className="font-semibold text-white">JSON Persistence</h3>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-blue-200/70">
                 Updates save directly to the backend data store so records survive server restarts.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <div className="rounded-xl border border-blue-900/60 bg-blue-950/45 p-5">
               <h3 className="font-semibold text-white">Course Filter &amp; CSV</h3>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-blue-200/70">
                 Filter records by course code and download clean CSV sheets for submission proof.
               </p>
             </div>
@@ -215,26 +215,26 @@ export default function App() {
           <section id="team" className="mt-16">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-white">Team SparkS</h2>
-              <span className="text-xs text-slate-400">UPTTI, Kanpur • CSE</span>
+              <span className="text-xs text-blue-200/70">UPTTI, Kanpur • CSE</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {TEAM.map((member) => (
                 <div
                   key={member.name}
-                  className="rounded-xl border border-slate-800 bg-slate-900/60 p-4"
+                  className="rounded-xl border border-blue-900/60 bg-blue-950/45 p-4"
                 >
-                  <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-blue-500/20 text-sm font-bold text-blue-300">
+                  <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-blue-500/20 text-sm font-bold text-blue-200">
                     {member.name.charAt(0)}
                   </div>
                   <p className="font-semibold text-white">{member.name}</p>
-                  <p className="text-xs text-slate-400">{member.role}</p>
+                  <p className="text-xs text-blue-200/70">{member.role}</p>
                 </div>
               ))}
             </div>
           </section>
         </main>
 
-        <footer className="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
+        <footer className="border-t border-blue-900/60 py-5 text-center text-xs text-blue-200/60">
           UPTTI, Kanpur • Department of Computer Science &amp; Engineering • Built by Team SparkS
           (Demo/Synthetic Data)
         </footer>
@@ -243,107 +243,112 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-6 text-slate-900">
+    <div className="min-h-screen bg-gradient-to-b from-blue-950 via-blue-900/90 to-slate-950 p-6 text-slate-100">
       <div className="mx-auto max-w-5xl space-y-6">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-blue-800/70 pb-4">
           <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-[11px] font-extrabold tracking-wider text-white shadow">
+              UPTTI
+            </div>
             <button
               onClick={() => setView("home")}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+              className="rounded-lg border border-blue-700/80 bg-blue-950/70 px-3 py-1.5 text-xs font-medium text-blue-100 hover:bg-blue-900"
             >
               ← Home
             </button>
             <div>
-              <h1 className="text-2xl font-bold">Student Attendance &amp; Class Dashboard</h1>
-              <p className="text-sm text-slate-600">
+              <h1 className="text-2xl font-bold text-white">
+                Student Attendance &amp; Class Dashboard
+              </h1>
+              <p className="text-sm text-blue-200/75">
                 UPTTI, Kanpur • Team SparkS • 75% threshold
               </p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-sm">
-            <span className="rounded bg-white px-3 py-1.5 shadow-sm">
+            <span className="rounded-lg border border-blue-700/70 bg-blue-950/70 px-3 py-1.5 text-blue-100">
               Students: <strong>{records.length}</strong>
             </span>
-            <span className="rounded bg-amber-100 px-3 py-1.5 text-amber-900">
+            <span className="rounded-lg border border-amber-400/30 bg-amber-500/20 px-3 py-1.5 text-amber-200">
               At Risk (&lt;75%): <strong>{atRiskCount}</strong>
             </span>
             <button
               onClick={exportCsv}
-              className="rounded bg-slate-900 px-3 py-1.5 text-white hover:bg-slate-800"
+              className="rounded-lg bg-blue-500 px-3.5 py-1.5 font-medium text-white transition hover:bg-blue-400"
             >
               Download CSV
             </button>
           </div>
         </header>
 
-        <section className="flex flex-wrap items-end justify-between gap-4 rounded-lg bg-white p-4 shadow-sm">
+        <section className="flex flex-wrap items-end justify-between gap-4 rounded-xl border border-blue-800/70 bg-blue-950/60 p-4 shadow-lg backdrop-blur">
           <form onSubmit={handleAddStudent} className="flex flex-wrap items-end gap-2">
             <div>
-              <label className="block text-xs text-slate-600">ID</label>
+              <label className="block text-xs text-blue-200/80">ID</label>
               <input
                 value={id}
                 onChange={(e) => setId(e.target.value)}
                 placeholder="S05"
-                className="w-20 rounded border px-2 py-1.5 text-sm"
+                className="w-20 rounded-lg border border-blue-700/80 bg-slate-950/80 px-2.5 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-none"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs text-slate-600">Name</label>
+              <label className="block text-xs text-blue-200/80">Name</label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Student Name"
-                className="w-44 rounded border px-2 py-1.5 text-sm"
+                className="w-44 rounded-lg border border-blue-700/80 bg-slate-950/80 px-2.5 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-none"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs text-slate-600">Course</label>
+              <label className="block text-xs text-blue-200/80">Course</label>
               <input
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
                 placeholder="CS301"
-                className="w-24 rounded border px-2 py-1.5 text-sm"
+                className="w-24 rounded-lg border border-blue-700/80 bg-slate-950/80 px-2.5 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-none"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs text-slate-600">Present</label>
+              <label className="block text-xs text-blue-200/80">Present</label>
               <input
                 type="number"
                 min={0}
                 value={present}
                 onChange={(e) => setPresent(e.target.value)}
-                className="w-20 rounded border px-2 py-1.5 text-sm"
+                className="w-20 rounded-lg border border-blue-700/80 bg-slate-950/80 px-2.5 py-1.5 text-sm text-white focus:border-blue-400 focus:outline-none"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs text-slate-600">Total</label>
+              <label className="block text-xs text-blue-200/80">Total</label>
               <input
                 type="number"
                 min={0}
                 value={total}
                 onChange={(e) => setTotal(e.target.value)}
-                className="w-20 rounded border px-2 py-1.5 text-sm"
+                className="w-20 rounded-lg border border-blue-700/80 bg-slate-950/80 px-2.5 py-1.5 text-sm text-white focus:border-blue-400 focus:outline-none"
                 required
               />
             </div>
             <button
               type="submit"
-              className="rounded bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
+              className="rounded-lg bg-blue-600 px-3.5 py-1.5 text-sm font-medium text-white transition hover:bg-blue-500"
             >
               Add Student
             </button>
           </form>
 
           <div>
-            <label className="block text-xs text-slate-600">Filter Course</label>
+            <label className="block text-xs text-blue-200/80">Filter Course</label>
             <select
               value={courseFilter}
               onChange={(e) => setCourseFilter(e.target.value)}
-              className="rounded border bg-white px-3 py-1.5 text-sm"
+              className="rounded-lg border border-blue-700/80 bg-slate-950/80 px-3 py-1.5 text-sm text-white focus:border-blue-400 focus:outline-none"
             >
               <option value="ALL">ALL</option>
               {courses.map((c) => (
@@ -355,17 +360,17 @@ export default function App() {
           </div>
         </section>
 
-        {loading && <p className="text-sm text-slate-500">Loading attendance...</p>}
+        {loading && <p className="text-sm text-blue-200/80">Loading attendance...</p>}
         {error && (
-          <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-700">
+          <div className="rounded-lg border border-red-400/50 bg-red-950/70 p-3 text-sm text-red-200">
             {error}
           </div>
         )}
 
         {!loading && (
-          <div className="overflow-x-auto rounded-lg bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-xl border border-blue-800/70 bg-blue-950/55 shadow-lg backdrop-blur">
             <table className="w-full text-left text-sm">
-              <thead className="border-b bg-slate-100 text-slate-700">
+              <thead className="border-b border-blue-800/70 bg-blue-900/50 text-blue-100">
                 <tr>
                   <th className="p-3">ID</th>
                   <th className="p-3">Name</th>
@@ -377,19 +382,19 @@ export default function App() {
               </thead>
               <tbody>
                 {records.map((r) => (
-                  <tr key={r.id} className="border-b last:border-0">
-                    <td className="p-3 font-mono">{r.id}</td>
-                    <td className="p-3 font-medium">{r.name}</td>
-                    <td className="p-3">{r.course}</td>
-                    <td className="p-3">
+                  <tr key={r.id} className="border-b border-blue-900/50 last:border-0 hover:bg-blue-900/25">
+                    <td className="p-3 font-mono text-blue-200">{r.id}</td>
+                    <td className="p-3 font-medium text-white">{r.name}</td>
+                    <td className="p-3 text-blue-100/90">{r.course}</td>
+                    <td className="p-3 text-blue-100/90">
                       {r.present} / {r.total}
                     </td>
                     <td className="p-3">
                       <span
                         className={`rounded px-2 py-0.5 text-xs font-semibold ${
                           r.percentage < 75
-                            ? "bg-red-100 text-red-800"
-                            : "bg-emerald-100 text-emerald-800"
+                            ? "bg-red-500/20 text-red-200 border border-red-400/40"
+                            : "bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"
                         }`}
                       >
                         {r.percentage}%
@@ -398,13 +403,13 @@ export default function App() {
                     <td className="flex gap-2 p-3">
                       <button
                         onClick={() => mark(r.id, true)}
-                        className="rounded bg-emerald-600 px-2.5 py-1 text-xs text-white hover:bg-emerald-700"
+                        className="rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-emerald-500"
                       >
                         Present
                       </button>
                       <button
                         onClick={() => mark(r.id, false)}
-                        className="rounded bg-slate-200 px-2.5 py-1 text-xs text-slate-800 hover:bg-slate-300"
+                        className="rounded-md border border-blue-700/80 bg-blue-900/60 px-2.5 py-1 text-xs font-medium text-blue-100 transition hover:bg-blue-800"
                       >
                         Absent
                       </button>
