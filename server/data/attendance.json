@@ -3,8 +3,8 @@
     "id": "S01",
     "name": "Saurabh Pal",
     "course": "CS301",
-    "present": 22,
-    "total": 25
+    "present": 23,
+    "total": 26
   },
   {
     "id": "S02",
@@ -17,8 +17,8 @@
     "id": "S03",
     "name": "Saumya Rai",
     "course": "CS302",
-    "present": 24,
-    "total": 25
+    "present": 33,
+    "total": 37
   },
   {
     "id": "S04",
