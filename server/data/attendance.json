@@ -26,5 +26,12 @@
     "course": "MA301",
     "present": 18,
     "total": 25
+  },
+  {
+    "id": "S05",
+    "name": "hhhg",
+    "course": "CS301",
+    "present": 4,
+    "total": 5
   }
 ]

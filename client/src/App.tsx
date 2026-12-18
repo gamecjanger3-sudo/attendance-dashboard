@@ -157,7 +157,7 @@ export default function App() {
           <div className="max-w-3xl space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-800/70 bg-blue-950/70 px-3.5 py-1.5 text-xs text-blue-200">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              AKTU B.Tech CSE • 2nd Year Mini Project • 2026–2027
+              Spark
             </div>
 
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
