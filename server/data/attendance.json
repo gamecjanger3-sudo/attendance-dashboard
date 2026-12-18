@@ -1,0 +1,30 @@
+[
+  {
+    "id": "S01",
+    "name": "Saurabh Pal",
+    "course": "CS301",
+    "present": 22,
+    "total": 25
+  },
+  {
+    "id": "S02",
+    "name": "Saumya Mishra",
+    "course": "CS301",
+    "present": 17,
+    "total": 25
+  },
+  {
+    "id": "S03",
+    "name": "Saumya Rai",
+    "course": "CS302",
+    "present": 24,
+    "total": 25
+  },
+  {
+    "id": "S04",
+    "name": "Shashank",
+    "course": "MA301",
+    "present": 18,
+    "total": 25
+  }
+]
